@@ -105,6 +105,16 @@ dialog p{margin:.65em 0}
 dialog .item{display:block;width:100%;border-bottom:var(--line);padding:.72em 0;font-weight:600}
 .item:hover{color:var(--r)}
 dialog .btn{font-size:1em}
+dialog:has(.tammi){width:min(94%,440px)}
+.tammi{text-align:center}
+.tammi-card{margin:auto;width:min(100%,272px);background:linear-gradient(120deg,#c7002b,#ee4762);color:white;border-radius:1.2em;padding:1em 1px 1px;box-shadow:var(--shadow)}
+.tammi-card strong{display:block;font-size:1.3em;margin-bottom:.2em}
+.tammi-card img{display:block;margin-top:1em;width:100%;height:auto;border-radius:1.15em}
+.tammi p{margin:1em 0}
+.tammi .row{justify-content:center}
+.tammi .btn{flex:1;padding-inline:.5em}
+#copy-phone{margin-top:1.2em;text-decoration:underline;text-underline-offset:.2em;padding:.5em}
+.tammi [role=status]:empty{margin:0}
 @media(max-width:1180px){
 nav{font-size:1.02em}.top{gap:1em}.mini > :is(a,button){padding:.6em;font-size:.88em}.copy>p{font-size:1.26em}.btn{font-size:1.05em}.eco{--cols:3}.cats{--cols:4}.hero{margin-bottom:2em}.badge{font-size:.79em}.stage{margin-top:2em}.four{--cols:2}}
 @media(max-width:950px){

@@ -42,10 +42,19 @@ function show(title,html){
 }
 const item=(key,text)=>actionLink(key,text+' →','item')
 const contact='<div class="row"><a class="btn red" href="tel:0989444486">Gọi 0989 444 486</a><button class="btn blue" data-action="tammi">Kết nối Tammi</button></div>'
+const openTammi='<a class="btn red" href="https://api.tammi.vn/user/qr/Nmd8YLRWWJ_h" target="_blank" rel="noopener noreferrer">Mở Tammi</a>'
 function tammi(){
- show('Kết nối Tammi',`<p>Mở Tammi và tìm Phạm Thanh Quang bằng số điện thoại <strong>0989 444 486</strong>.</p>
-  <div class="row"><button class="btn red" id="copy-phone">Sao chép số điện thoại</button><a class="btn blue" href="tel:0989444486">Gọi ngay</a></div>
-  <p role="status"></p>`)
+ show('Kết nối Tammi',`<div class="tammi">
+  <div class="tammi-card">
+   <strong>Phạm Thanh Quang</strong>
+   <span>0989 444 486</span>
+   <img src="/files/tammi-qr.svg" width="270" height="270" alt="Mã QR kết nối Tammi của Phạm Thanh Quang">
+  </div>
+  <p>Quét mã QR hoặc nhấn “Mở Tammi” để kết nối.</p>
+  <div class="row">${openTammi}<a class="btn blue" href="tel:0989444486">Gọi ngay</a></div>
+  <button id="copy-phone">Sao chép số điện thoại</button>
+  <p role="status"></p>
+ </div>`)
  $('#copy-phone').onclick=async()=>{
   const status=$('dialog [role=status]')
   try{await navigator.clipboard.writeText('0989444486');status.textContent='Đã sao chép số điện thoại.'}
@@ -64,9 +73,9 @@ function consult(topic=''){
   event.preventDefault()
   const data = new FormData(event.target)
   const msg = `Chào anh Quang, tôi là ${data.get('customer').trim()}. Số điện thoại ${data.get('phone')}. Tôi cần tư vấn về ${data.get('topic').trim()}.`
-  show('Gửi yêu cầu qua Tammi',`<p>Sao chép nội dung, mở Tammi và tìm số <strong>0989 444 486</strong>. Dán tin nhắn vào cuộc trò chuyện với Quang rồi nhấn Gửi.</p>
+  show('Gửi yêu cầu qua Tammi',`<p>Sao chép nội dung rồi nhấn “Mở Tammi”. Dán tin nhắn vào cuộc trò chuyện với Phạm Thanh Quang (0989 444 486) rồi nhấn Gửi.</p>
    <textarea id="message" aria-label="Tin nhắn"></textarea>
-   <div class="row"><button class="btn blue" id="copy">Sao chép</button></div>
+   <div class="row"><button class="btn blue" id="copy">Sao chép</button>${openTammi}</div>
    <p role="status"></p>`)
   $('#message').value=msg
   $('#copy').onclick=async()=>{
