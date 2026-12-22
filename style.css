@@ -1,0 +1,134 @@
+:root{--b:#123d83;--r:#ef0018;--y:#ffd547;--line:1px solid #dfe6f1;--shadow:0 12px 35px #142f5d15;--unit:clamp(13px,1.05vw,16px)}
+*{box-sizing:border-box}
+body{margin:0;font:400 var(--unit) 'Be Vietnam Pro',sans-serif;color:var(--b);background:#fffcf5 url(circuit.svg) calc(50% - 45px) 187px}
+.wrap{width:min(1500px,93%);margin:auto}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button,input{background:none;border:0;font:inherit;padding:0}
+button{text-align:inherit}
+button:hover,a:hover{filter:brightness(.9)}
+svg{width:1.15em;height:1.15em;flex:none;vertical-align:middle}
+.blue,.red,.yellow{background:var(--b);color:white;--edge:#082755}
+.red{background:var(--r);--edge:#af0012}
+.yellow{background:var(--y);color:var(--b);--edge:#e3aa00}
+header{background:#fffcf5;border-bottom:1px solid #ffcc25}
+.top,.top a,.top button,.brandbar,.brand,form,.saved,nav,.row,.btn,.mini button,aside>*,footer div,.badge{display:flex;align-items:center}
+.top{height:2.18em;gap:1.8em}
+.top strong{margin-right:auto;color:var(--y)}
+.top a,.top button,.saved{gap:.5em}
+.brandbar{height:5.7em;border-bottom:var(--line);gap:1em}
+.brand{margin-right:auto;font-weight:800;text-align:center;line-height:1.15;letter-spacing:-.04em;font-size:1.22em}
+.brand img{width:5.65em;margin-right:.5em}
+.brand b,.brand em{display:block}
+.brand b{font-size:.76em;letter-spacing:.5em;color:var(--r)}
+.brand b:before,.brand b:after{content:'';display:inline-block;vertical-align:middle;width:1.7em;height:1px;background:#ffc21c}
+.brand em{font-size:.51em;font-weight:400;letter-spacing:.03em;margin-top:.3em}
+form,.saved{background:white;border:var(--line);border-radius:1em;height:3.25em;padding:4px}
+form{width:35%}
+input{min-width:0;flex:1;padding:0 .6em;font-size:1.09em}
+form button,.saved b,.icon,#menu{display:grid;place-items:center}
+form button{width:2.7em;height:100%;border-radius:.7em}
+.saved{padding:0 1em}
+.saved b{width:1.75em;height:1.75em;border-radius:50%}
+#menu{display:none}
+nav{justify-content:space-between;font-size:1.2em;font-weight:600}
+nav>*{padding:.86em .72em;border-bottom:3px solid transparent}
+nav a:first-child,nav>*:hover{border-color:var(--r);color:var(--r)}
+nav button:after{content:'';display:inline-block;width:.4em;height:.4em;transform:translateY(-.22em) rotate(45deg);border:solid currentColor;border-width:0 1.6px 1.6px 0;margin-left:.65em}
+.hero{display:grid;grid-template-columns:50% 50%;padding-top:2.65em}
+.copy{padding-top:2.4em}
+.badge{display:inline-flex;gap:.75em;background:white;border:var(--line);border-radius:.8em;box-shadow:0 4px var(--y);padding:.75em 1em;font-weight:700;font-size:.94em;letter-spacing:.045em}
+.badge span,label,.more,.link,u{color:var(--r)}
+.badge:before,label:before{content:'';display:inline-block;background:var(--r);width:1.7em;height:.23em;border-radius:1em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(48px,4.96vw,76px);line-height:1.07;letter-spacing:-.025em;margin:.32em 0}
+h3{font-size:1.88em;letter-spacing:.04em;margin-bottom:.72em}
+u{text-decoration:none;border-bottom:5px solid var(--y)}
+p,small{color:#56677f;line-height:1.6}
+.copy>p{max-width:98%;font-size:1.46em;margin-bottom:1.3em}
+.row{gap:.8em;margin-top:.82em;flex-wrap:wrap}
+.btn{justify-content:center;padding:.88em 1.45em;gap:.6em;border-radius:.92em;font-size:1.18em;font-weight:700;box-shadow:0 5px var(--edge)}
+.btn:not(.red,.blue){background:white;border:1px solid var(--b);font-weight:600}
+.row a.btn:not(.red,.blue){border:var(--line)}
+#gioi-thieu{margin-top:2em;border-left:6px solid var(--y);padding-left:1.1em;font-size:1.19em}
+#gioi-thieu b{font-size:1.4em}
+.stage{width:104%;margin-left:-1%;aspect-ratio:780/670;background:url(stage.svg) center/contain no-repeat;display:flex;justify-content:center}
+.stage img{height:100%;width:75%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 10px 26px #0a306535)}
+.grid{display:grid;gap:1.12em;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+.grid>*{background:white;border:var(--line);border-radius:1.55em;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s}
+.grid>*:hover{transform:translateY(-4px)}
+.mini{--cols:3;margin:.95em 0 2.8em .65em;gap:.75em}
+.mini button{padding:.75em;border-radius:1.1em;gap:.75em;box-shadow:0 5px var(--y),0 15px 38px #153b7930;font-weight:600}
+.mini small{display:block;line-height:1.25;font-size:.92em;font-weight:400}
+.icon{width:2.67em;height:2.67em;flex:none;font-size:1.88em;border-radius:28%;box-shadow:0 6px var(--edge),0 13px 24px #133a702e;margin-bottom:.75em}
+.mini .icon{font-size:1.06em;margin:0}
+#giai-phap>*{box-shadow:0 6px var(--r),var(--shadow)}
+#giai-phap>*:nth-child(even){box-shadow:0 6px var(--b),var(--shadow)}
+#giai-phap>*:nth-child(3){box-shadow:0 6px var(--y),var(--shadow)}
+.photo{display:block;aspect-ratio:2;background:url(catalog.png) var(--x) var(--ypos)/202% 405%}
+.info{display:block;padding:1.22em}
+.info small{font-size:.92em;text-transform:uppercase;color:var(--r);font-weight:600;letter-spacing:.04em}
+.info b,.eco b{display:block;font-size:1.29em;margin:.4em 0 .2em}
+.info p{line-height:1.45;min-height:2.9em}
+.link,.more{display:block;font-weight:600;margin-top:.9em}
+.block{padding:5em 0 2.5em}
+label{text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+label:before{background:var(--y);margin:0 .65em .2em 0}
+h2{font-size:3.1em;letter-spacing:-.035em;margin:.3em 0}
+.block>p{font-size:1.29em;max-width:40em;margin-bottom:2.2em}
+.eco{--cols:5}
+.eco button{padding:1.7em 1.4em;display:flex;flex-direction:column}
+.eco p{font-size:1.12em;margin:.7em 0}
+.eco .link{margin-top:auto;font-size:1.22em}
+.cats{--cols:6}
+.cats button{text-align:center;display:flex;align-items:center;flex-direction:column;padding:1.7em 1em}
+.cats b{font-size:1.1em}
+.cats small{font-size:.9em;margin-top:.3em}
+.more{float:right;font-size:1.15em}
+#noi-bat h2{font-size:2.15em;margin-bottom:.8em}
+.products .photo{aspect-ratio:4/3;background:none;display:grid;align-items:center;background-color:#ffefee}.products .photo:before{content:"";aspect-ratio:2;background:url(catalog.png) var(--x) var(--ypos)/202% 405%}.products button:nth-child(2) .photo{background:#fafafa}.products button:nth-child(3) .photo{background:white}.products button:last-child .photo{background:#e70020}
+.products .info{padding:1em}
+.products b{font-size:1.17em;min-height:2.6em}
+.products p{min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.65}
+.products p:before{content:'✓ ';color:var(--r)}
+.price{display:block;border-top:1px dashed #dfe6f1;margin-top:.65em;padding-top:.65em;color:#56677f;font-size:.91em}
+.price strong{display:block;font-size:1.64em;color:var(--r)}
+aside{position:fixed;right:1.25em;bottom:1.2em;display:grid;justify-items:end;gap:.8em}
+aside>*{border-radius:4em;font-size:1.15em;gap:.7em;padding:1em 1.3em;font-weight:700;box-shadow:0 10px 35px #123e8530}
+aside a{padding:.65em 1.25em .65em .7em}
+aside a svg{background:white;border-radius:50%;color:var(--r);padding:.65em;width:2.6em;height:2.6em}
+footer div{gap:2em;padding:3em 0 10em;flex-wrap:wrap}
+dialog{border:0;border-radius:22px;padding:2em;width:min(94%,570px);color:inherit}
+dialog::backdrop{background:#06193680}
+.close{float:right;font-size:2em;line-height:1}
+dialog h2{font-size:1.55em;margin:0 1em .75em 0}
+dialog p{margin:.65em 0}
+dialog .item{display:block;width:100%;border-bottom:var(--line);padding:.72em 0;font-weight:600}
+.item:hover{color:var(--r)}
+dialog .btn{font-size:1em}
+@media(max-width:1180px){
+nav{font-size:1.02em}.top{gap:1em}.mini button{padding:.6em;font-size:.88em}.copy>p{font-size:1.26em}.btn{font-size:1.05em}.eco{--cols:3}.cats{--cols:4}.hero{margin-bottom:2em}.badge{font-size:.79em}.stage{margin-top:2em}.four{--cols:2}}
+@media(max-width:950px){
+.top>*:not(strong,a:first-of-type){display:none}#menu{display:grid;font-size:1.6em}
+nav{display:none}nav.open{display:grid;grid-template-columns:1fr 1fr}
+.hero{grid-template-columns:100%;padding-top:0}.copy{max-width:680px;margin:auto}.visual{max-width:620px;margin:auto;width:100%}.stage{width:100%;margin:1em 0 0}.mini{margin:1em 0}.mini button{font-size:1em}
+.cats{--cols:3}.eco{--cols:2}.block{padding:3em 0 1em}
+aside span{display:none}aside>*{padding:0!important;width:48px;height:48px;justify-content:center;font-size:20px}aside a svg{background:none;color:white}
+}
+@media(max-width:650px){
+body{background-size:210px}.wrap{width:91%}.top{font-size:2.6vw;height:3em}
+.brandbar{height:auto;flex-wrap:wrap;padding:1em 0;gap:.65em}.brand{font-size:3.3vw}.saved{height:2.7em;padding:0 .6em}form{order:4;width:100%}
+.copy{padding-top:1.8em}.badge{font-size:2.3vw;gap:.48em;letter-spacing:0}
+h1{font-size:11vw}h3{font-size:4.25vw}.copy>p{font-size:15px}.copy .row{flex-wrap:nowrap;gap:2vw}.copy .btn{width:50%;padding:1em 0;font-size:3.21vw}#gioi-thieu{margin-top:1.5em;font-size:1em}
+.mini{gap:.4em}.mini button{flex-direction:column;text-align:center;font-size:2.9vw}.mini small{display:none}
+.four,.eco{--cols:1}.cats{--cols:2}.grid{gap:.85em}.info,.products .info{font-size:15px}.info p,.products b{min-height:0}
+h2{font-size:2.1em}.block>p{font-size:1.1em;margin-bottom:1.5em}.more{font-size:.9em}#noi-bat h2{font-size:1.6em}
+footer div{display:grid;gap:1em}.row .btn{font-size:1em}dialog{padding:1.55em}
+}
+@media(min-width:951px){
+.copy{min-width:0}
+.copy>p{padding-right:.4em}
+}
+@media(min-width:951px) and (max-width:1120px){
+.badge{font-size:.71em}
+h3{font-size:1.65em}
+}

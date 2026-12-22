@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 670">
+<defs>
+<g id="cube"><path fill="currentColor" d="M0 50 87 0l87 50v110l-87 50L0 160Z"/><path fill="#fff" opacity=".24" d="M0 50 87 0l87 50-87 50Z"/><path opacity=".27" d="M87 100l87-50v110l-87 50Z"/></g>
+<pattern id="grid" width="130" height="76" patternUnits="userSpaceOnUse"><rect width="130" height="76" fill="white"/><path stroke="#dbe1ef" stroke-width="1.5" d="M0 0l130 76M0 76 130 0"/></pattern>
+</defs>
+<path fill="#e8e0ca" d="M0 360v23l390 225 390-225v-23Z"/><path fill="url(#grid)" d="M0 360 390 133l390 227-390 227Z"/>
+<use href="#cube" transform="translate(292 8) scale(1.12 1.5)" color="#123f88"/>
+<use href="#cube" transform="translate(195 157) scale(.76)" color="#ffd74c"/>
+<use href="#cube" transform="translate(550 187) scale(.98 1.04)" color="#ef0019"/>
+<use href="#cube" transform="translate(136 172) scale(.45)" color="#ef0019"/>
+<use href="#cube" transform="translate(107 22) scale(.34)" color="#123f88"/>
+<use href="#cube" transform="translate(590 187) scale(.37)" color="#ffd330"/>
+<path d="M207 172Q370 66 470 212Q560 158 620 255" stroke="#123f88" stroke-width="2" stroke-dasharray="6 7" fill="none"/><g fill="#f00019"><circle cx="207" cy="172" r="7"/><circle cx="620" cy="255" r="7"/></g></svg>
