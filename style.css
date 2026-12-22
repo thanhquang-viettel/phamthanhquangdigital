@@ -133,18 +133,16 @@ footer div{display:grid;gap:1em}.row .btn{font-size:1em}dialog{padding:1.55em}
 h3{font-size:1.65em}
 }
 
-/* A single stationary circuit board, with moving signals aligned to its tracks. */
-.signals{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(circuit.svg) calc(50% - 45px) 187px;overflow:hidden}
-.signals svg{position:absolute;top:-413px;left:calc(50% - 2595px);width:5400px;height:calc(100% + 413px)}
-@supports (left:mod(10px,5px)){.signals svg{left:calc(mod(50% - 195px,600px) - 600px);width:calc(100% + 600px)}}
-.current{stroke-dasharray:26 340;animation:flow 5s linear infinite;opacity:.67}
-.current.reverse{animation:flow 6s -2s linear reverse infinite}
-.ring{animation:ring 3.6s ease-out infinite}
-.blink{animation:light 4s ease-in-out infinite}
-.late{animation-delay:-1.2s}.later{animation-delay:-2.4s}
+/* Nền vườn chỉ trang trí, giữ độ tương phản ở vùng chữ. */
+body{background:#fcfaeb}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(100deg,#fffdf449 0%,#fffdf4a6 29%,#fffdf429 68%),url(nen-vuon.png) center/cover no-repeat;
+}
+@media(max-width:950px){
+ body:before{background-image:linear-gradient(#fffdf491,#fffdf480 52%,#fffdf422),url(nen-vuon.png)}
+}
 @keyframes flow{to{stroke-dashoffset:-366}}
-@keyframes ring{0%{r:5px;opacity:1}65%,100%{r:17px;opacity:0}}
-@keyframes light{0%,75%,100%{opacity:0}35%{opacity:.9}}
 .scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .float{animation:bob 4.6s ease-in-out infinite}
 .float:nth-of-type(2){animation-delay:-1.7s}
@@ -154,15 +152,11 @@ h3{font-size:1.65em}
 .tower{position:fixed;top:36px;right:1vw;width:min(7vw,130px);height:auto;overflow:visible;pointer-events:none;opacity:0;transition:opacity .4s}
 .scrolled .tower{opacity:1}
 @media(max-width:1780px){.tower{display:none}}
-@media(max-width:650px){
-.signals{background-size:210px;background-position:0 155px}
-.signals svg{top:-265px;left:0;width:150%;height:calc(150% + 400px);transform:scale(.7);transform-origin:0 0}
-}
-.still :is(.signals,.scene,.tower) *{animation-play-state:paused}
-.still .signals svg{display:none}
+.still :is(.scene,.tower) *{animation-play-state:paused}
+
 @media(prefers-reduced-motion:reduce){
-html:not(.motion-on) :is(.signals,.scene,.tower) *{animation:none}
-html:not(.motion-on) .signals svg{display:none}
+html:not(.motion-on) :is(.scene,.tower) *{animation:none}
+
 }
 @media(prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
@@ -268,7 +262,7 @@ body[data-section="goc-nhin"] nav>a[href="/goc-nhin/"]{color:var(--r);border-col
 .network-2{--position:.4% 50%}
 .network-3{--position:99.6% 50%}
 .network-4{--position:.4% 92%}
-.service-art{background:#f4f8ff url(circuit.svg) center;display:grid;place-items:center}
+.service-art{background:#faf9e8 url(nen-vuon.png) center/900px;display:grid;place-items:center}
 .service-art .icon{margin:0}
 .inner .survey{margin:2.5em 0;gap:2em}
 .inner .survey button{flex-shrink:0}

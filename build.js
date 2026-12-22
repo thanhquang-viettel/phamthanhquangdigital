@@ -5,7 +5,7 @@ const template=fs.readFileSync('index.html','utf8')
 const cube=template.match(/<g id="cube">.*?<\/g>/)[0]
 const output='dist'
 fs.mkdirSync(output,{recursive:true})
-for(const file of ['index.html','app.js','catalog.js','style.css','fonts.css','logo.svg','circuit.svg','stage.svg','media','quang.png','catalog.png','internet.png','files']){
+for(const file of ['index.html','app.js','catalog.js','style.css','fonts.css','logo.svg','nen-vuon.png','stage.svg','media','quang.png','catalog.png','internet.png','files']){
  fs.cpSync(file,output+'/'+file,{recursive:true})
 }
 const built=new Set()
