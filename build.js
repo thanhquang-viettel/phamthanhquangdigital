@@ -1,3 +1,4 @@
+const {academyMenu,academyPages}=require('./academy')
 const fs=require('node:fs')
 const {icon,tile,photo,categories,products,count,price,details,clips,routes,lessons,lessonCards,articles,topics,guidance,paths,actionLink}=require('./catalog')
 const {internet,summaries}=require('./descriptions')
@@ -19,7 +20,7 @@ function page(key,title,parents,html){
  <div class="crumb" aria-label="Đường dẫn">${trail}<b>${title}</b></div>${html}</main>`
  const section=path.split('/')[1]
  const doc=template.replace(/<title>.*?<\/title>/,`<title>${title} | Phạm Thanh Quang Digital</title>`)
-  .replace(/<main class="wrap">[\s\S]*?<\/main>/,()=>body)
+  .replace(/<main class="wrap">[\s\S]*?<\/main>/,()=>(section==="dao-tao"?academyMenu(key):"")+body)
   .replace('<body>',`<body data-section="${section}">`)
  fs.mkdirSync(output+path,{recursive:true})
  fs.writeFileSync(output+path+'index.html',doc)
@@ -73,9 +74,10 @@ page('solutions','Giải pháp',[],heading('PTQ Digital','Giải pháp theo nhó
 routes.forEach(([title,,ids],i)=>page('r'+i,title,[[paths.solutions,'Giải pháp']],heading('Giải pháp',title)+categoriesGrid(ids)+consult))
 page('e2','Đào tạo AI',[],heading('PTQ Academy','Đào tạo AI & Tự động hóa')+'<div class="grid lessons">'+lessonCards()+'</div>'+consult)
 lessons.forEach(([title,,intro,steps],i)=>page('l'+i,title,[[paths.e2,'Đào tạo AI']],`<article class="paper reading">${heading('PTQ Academy',title)}<p>${intro}</p><h2>Nội dung thực hành</h2><ol>${steps.map(t=>'<li>'+t+'</li>').join('')}</ol>${consult}</article>`))
+academyPages(page,heading,consult)
 // Preserve bookmarks for the previous training URLs on static hosts.
 for(const path of built){
- if(!path.startsWith(paths.e2))continue
+ if(path!==paths.e2 && !lessons.some((_,i)=>path===paths['l'+i]))continue
  const old=output+path.replace(paths.e2,'/dao-tao-ai/')
  fs.mkdirSync(old,{recursive:true})
  fs.writeFileSync(old+'index.html',`<!doctype html><html lang="vi"><meta charset="utf-8"><title>Đào tạo AI</title><link rel="canonical" href="${path}"><meta http-equiv="refresh" content="0;url=${path}"><a href="${path}">Đào tạo AI</a></html>`)

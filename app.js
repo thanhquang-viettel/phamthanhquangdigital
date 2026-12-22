@@ -163,6 +163,7 @@ document.addEventListener('click',event=>{
  }
  closeNav()
  const action=event.target.closest('[data-action]')
+ if(action&&action.closest('.academy-menu'))return consult('Đăng ký đào tạo AI · '+$('main').dataset.subject)
  if(action)openPanel(action.dataset.action)
 })
 
@@ -193,4 +194,22 @@ $('form').onsubmit=event=>{
  const index=new Map([...articles.map(([,title],i)=>['a'+i,title]),...lessons.map(([title],i)=>['l'+i,title]),...topics.map(t=>[t.id,t.title]),...products.map(([name],i)=>['p'+i,name]),...categories.map(([name],i)=>['c'+i,name]),...ecosystem.map(([name,,text],i)=>['e'+i,name+' · '+text])])
  const result=[...index].filter(([,name])=>normalize(name).includes(q)).map(([id,name])=>item(id,name)).join('')
  show('Kết quả tìm kiếm',result||'<p>Chưa tìm thấy sản phẩm. Thử từ khóa khác hoặc liên hệ Quang.</p>'+contact)
+}
+
+const academy=$('.academy-menu')
+if(academy){
+ const current=academy.querySelector('[aria-current]')
+ academy.scrollLeft=current.offsetLeft-academy.offsetLeft-(academy.clientWidth-current.offsetWidth)/2
+ for(const button of document.querySelectorAll('[data-copy-text]')){
+  button.onclick=async()=>{
+   const paragraph=button.previousElementSibling
+   try{
+    await navigator.clipboard.writeText(paragraph.textContent)
+    button.textContent='Đã sao chép'
+   }catch{
+    window.getSelection().selectAllChildren(paragraph)
+    button.textContent='Chọn Sao chép trên thiết bị'
+   }
+  }
+ }
 }

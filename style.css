@@ -333,3 +333,13 @@ body[data-section] aside .red svg{width:100%;height:100%;background:none;color:w
 .detail .btn{padding:1em .8em;font-size:.93em}
 .detail h1{font-size:1.75em}
 }
+
+.academy-bar{background:white;border-bottom:var(--line)}
+.academy-menu{display:flex;gap:.35em;padding:.5em 0;overflow-x:auto;scrollbar-width:thin;font-size:clamp(14px,1.31vw,18px);font-weight:600;white-space:nowrap}
+.academy-menu>*{padding:.83em .94em;border-radius:.85em}
+.academy-menu button,.academy-menu a:hover{color:var(--r)}
+.academy-menu [aria-current]{color:white;background:var(--b);box-shadow:0 4px #082755;font-weight:700}
+.materials{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin:2em 0}
+.materials h3{font-size:1.35em;letter-spacing:0}
+.materials p{font-size:1.1em;margin:1em 0}
+@media(max-width:950px){.academy-menu>*{padding:.85em .75em}}
