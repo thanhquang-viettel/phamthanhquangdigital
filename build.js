@@ -46,7 +46,7 @@ function cards(items){
 const networkFAQ=`<section class="faq"><h2>Câu hỏi thường gặp</h2>
 <details><summary>Khi nào nên dùng WiFi Mesh?</summary><p>Nếu kết nối ổn định gần modem nhưng yếu ở phòng xa, bạn có thể cần thêm điểm phát. Nếu mạng chậm ngay cạnh modem, hãy kiểm tra đường truyền trước.</p></details>
 <details><summary>Giá lắp đặt Internet phụ thuộc vào đâu?</summary><p>Giá phụ thuộc vào địa chỉ, hạ tầng, gói cước, thiết bị và thời hạn thanh toán. Khi nhận báo giá, hãy kiểm tra cả phí lắp đặt ban đầu và cước hàng tháng.</p></details>
-<details><summary>Cần cung cấp gì để kiểm tra hạ tầng?</summary><p>Gửi địa chỉ lắp đặt, loại nhà hoặc văn phòng và số người dùng dự kiến qua Zalo 0989 444 486.</p></details></section>`
+<details><summary>Cần cung cấp gì để kiểm tra hạ tầng?</summary><p>Gửi địa chỉ lắp đặt, loại nhà hoặc văn phòng và số người dùng dự kiến qua Tammi theo số 0989 444 486.</p></details></section>`
 categories.forEach(([title,img],i)=>{
  const items=topics.filter(t=>t.group===i)
  const banner=i===1?`<div class="network-banner"><div><label>Internet Viettel</label><h1>Internet và WiFi</h1><p>Cáp quang, WiFi Mesh và giải pháp kết nối cho gia đình, văn phòng và doanh nghiệp.</p></div></div>`:heading('Danh mục',title)

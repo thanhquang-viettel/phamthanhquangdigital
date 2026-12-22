@@ -41,9 +41,19 @@ function show(title,html){
  dialog.scrollTop=0
 }
 const item=(key,text)=>actionLink(key,text+' →','item')
-const contact='<div class="row"><a class="btn red" href="tel:0989444486">Gọi 0989 444 486</a><a class="btn blue" href="https://zalo.me/0989444486" target="_blank" rel="noopener">Nhắn Zalo</a></div>'
+const contact='<div class="row"><a class="btn red" href="tel:0989444486">Gọi 0989 444 486</a><button class="btn blue" data-action="tammi">Kết nối Tammi</button></div>'
+function tammi(){
+ show('Kết nối Tammi',`<p>Mở Tammi và tìm Phạm Thanh Quang bằng số điện thoại <strong>0989 444 486</strong>.</p>
+  <div class="row"><button class="btn red" id="copy-phone">Sao chép số điện thoại</button><a class="btn blue" href="tel:0989444486">Gọi ngay</a></div>
+  <p role="status"></p>`)
+ $('#copy-phone').onclick=async()=>{
+  const status=$('dialog [role=status]')
+  try{await navigator.clipboard.writeText('0989444486');status.textContent='Đã sao chép số điện thoại.'}
+  catch{status.textContent='Hãy chọn số 0989444486 và nhấn Sao chép.'}
+ }
+}
 function consult(topic=''){
- show('Đăng ký tư vấn',`<p>Điền nhu cầu để soạn tin cho Quang. Bạn sẽ xem lại và tự gửi tin qua Zalo.</p>
+ show('Đăng ký tư vấn',`<p>Điền nhu cầu để soạn tin cho Quang. Bạn sẽ xem lại và tự gửi tin qua Tammi.</p>
  <form class="request">
  <label>Họ và tên<input required maxlength="80" autocomplete="name" name="customer"></label>
  <label>Điện thoại<input type="tel" autocomplete="tel" name="phone" required pattern="[+0-9 ]{9,18}" maxlength="18" placeholder="0989 444 486"></label>
@@ -54,15 +64,15 @@ function consult(topic=''){
   event.preventDefault()
   const data = new FormData(event.target)
   const msg = `Chào anh Quang, tôi là ${data.get('customer').trim()}. Số điện thoại ${data.get('phone')}. Tôi cần tư vấn về ${data.get('topic').trim()}.`
-  show('Gửi yêu cầu qua Zalo',`<p>Sao chép nội dung, mở Zalo rồi dán vào cuộc trò chuyện và nhấn Gửi.</p>
+  show('Gửi yêu cầu qua Tammi',`<p>Sao chép nội dung, mở Tammi và tìm số <strong>0989 444 486</strong>. Dán tin nhắn vào cuộc trò chuyện với Quang rồi nhấn Gửi.</p>
    <textarea id="message" aria-label="Tin nhắn"></textarea>
-   <div class="row"><button class="btn blue" id="copy">Sao chép</button><a class="btn red" href="https://zalo.me/0989444486" target="_blank" rel="noopener">Mở Zalo</a></div>
+   <div class="row"><button class="btn blue" id="copy">Sao chép</button></div>
    <p role="status"></p>`)
   $('#message').value=msg
   $('#copy').onclick=async()=>{
    const status=$('dialog [role=status]')
    $('#message').select()
-   try{await navigator.clipboard.writeText($('#message').value);status.textContent='Đã sao chép. Bạn có thể mở Zalo và gửi tin.'}
+   try{await navigator.clipboard.writeText($('#message').value);status.textContent='Đã sao chép. Bạn có thể mở Tammi và gửi tin.'}
    catch{status.textContent='Hãy chọn Sao chép trên thiết bị để lưu nội dung đã bôi đen.'}
   }
  }
@@ -76,6 +86,7 @@ const directory = {
 function openPanel(key){
  if(paths[key])return location.assign(paths[key])
  const i=Number(key.slice(1))
+ if(key==='tammi')return tammi()
  if(key==='close')return dialog.close()
  if(key==='contact'||key==='e3')return consult($('main').dataset.subject||'')
  if(key==='help')return show('Bạn muốn làm gì?',
