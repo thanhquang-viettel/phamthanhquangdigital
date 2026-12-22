@@ -199,6 +199,7 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#092b62;border-radiu
 dialog:has(video){width:min(95%,920px)}
 dialog .photo{border-radius:1em}
 .lessons > :is(a,button),.stories > :is(a,button){display:flex;flex-direction:column;align-items:start;padding:1.6em}
+.lessons{--cols:4}
 .lessons b,.stories b{font-size:1.4em}
 .lessons p,.stories p{margin:.75em 0 1.25em}
 .lessons .link,.stories .link{margin-top:auto}
@@ -241,7 +242,7 @@ input,textarea,select,.request input,.request textarea,.request select{font-size
 body[data-section] nav>a:first-child:not(:hover){border-color:transparent;color:inherit}
 body[data-section="san-pham"] [data-drop=all],
 body[data-section="giai-phap"] [data-drop=solutions],
-body[data-section="dao-tao-ai"] nav>a[href="/dao-tao-ai/"],
+body[data-section="dao-tao"] nav>a[href="/dao-tao/"],
 body[data-section="goc-nhin"] nav>a[href="/goc-nhin/"]{color:var(--r);border-color:var(--r)}
 .inner{padding-bottom:6em;min-height:65vh}
 .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:.7em;font-size:.98em;padding:1.7em 0;color:#536580}

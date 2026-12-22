@@ -54,8 +54,15 @@ const lessons = [
  ['Đào tạo AI cho đội ngũ','users','Thực hành tóm tắt tài liệu, lập kế hoạch và viết báo cáo.',
   ['Chọn một tài liệu mẫu đã được phép chia sẻ và xác định kết quả mong muốn.',
    'Tạo mẫu yêu cầu có mục tiêu, nguồn dữ liệu và định dạng rõ ràng.',
-   'Đối chiếu kết quả với tài liệu gốc, kiểm tra số liệu và thống nhất quy trình duyệt.']]
+   'Đối chiếu kết quả với tài liệu gốc, kiểm tra số liệu và thống nhất quy trình duyệt.']],
+ ['AI trong quản trị','briefcase-business','Từ báo cáo tuần, xác định việc chậm tiến độ và chuẩn bị nội dung họp điều hành.',
+  ['Chuẩn bị bảng công việc mẫu gồm mục tiêu, kết quả thực tế, thời hạn và vướng mắc. Dùng tên nhóm thay cho tên nhân viên.',
+   'Yêu cầu AI so sánh kết quả với mục tiêu, chỉ rõ dòng dữ liệu làm căn cứ và đánh dấu thông tin còn thiếu. Không suy đoán nguyên nhân chậm tiến độ.',
+   'Đối chiếu các chênh lệch với bảng gốc. Chọn ba vấn đề cần quyết định trong cuộc họp và ghi lại người phụ trách cùng thời hạn sau khi thống nhất.']]
 ]
+function lessonCards(){
+ return lessons.map(([title,img,text],i)=>actionLink('l'+i,tile(img,i)+'<b>'+title+'</b><p>'+text+'</p><span class="link">Xem nội dung →</span>')).join('')
+}
 const articles = [
  ['Chữ ký số','Chọn USB Token hay chữ ký số từ xa?','Cách chọn theo thiết bị, phần mềm và nơi làm việc của người ký.',
   ['Nếu bạn thường ký tại một máy tính cố định, hãy kiểm tra phần mềm kế toán có hỗ trợ USB Token đang dùng hay không. Thử ký và tra cứu lại một tài liệu mẫu trước khi chuyển quy trình.',
@@ -90,8 +97,8 @@ function slug(title){
  return title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 }
 const paths = {
- all:'/san-pham/', solutions:'/giai-phap/', e0:'/san-pham/', e1:'/dao-tao-ai/',
- e2:'/dao-tao-ai/', e4:'/goc-nhin/'
+ all:'/san-pham/', solutions:'/giai-phap/', e0:'/san-pham/', e1:'/dao-tao/',
+ e2:'/dao-tao/', e4:'/goc-nhin/'
 }
 categories.forEach(([name],i)=>paths['c'+i]=paths.all+slug(name)+'/')
 topics.forEach(({group,title,id})=>paths[id]=paths['c'+group]+slug(title)+'/')
@@ -104,4 +111,4 @@ function actionLink(key,html,css=''){
   ? `<a class="${css}" href="${paths[key]}">${html}</a>`
   : `<button class="${css}" data-action="${key}">${html}</button>`
 }
-if(typeof module!=='undefined') module.exports={icon,tile,photo,categories,products,count,price,details,clips,routes,lessons,articles,topics,guidance,paths,actionLink}
+if(typeof module!=='undefined') module.exports={icon,tile,photo,categories,products,count,price,details,clips,routes,lessons,lessonCards,articles,topics,guidance,paths,actionLink}

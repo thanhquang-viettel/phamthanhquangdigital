@@ -9,8 +9,7 @@ const routeCard = ([title,img],i) => `<a href="${paths['r'+i]}">${tile(img,i)}<b
 $('.routes').innerHTML = routes.map(routeCard).join('')
 $('.videos').innerHTML = Array.from(clips, ([id,name]) =>
  `<button data-action="v${id}">${photo(id+4).replace('</span>', '<span class="tag">'+icon('play')+'</span></span>')}<span class="info"><b>${name} · 3 bước thực hiện</b><small>00:21 · Xem video</small></span></button>`).join('')
-$('.lessons').innerHTML = lessons.map(([title,img,text],i) =>
- `<a href="${paths['l'+i]}">${tile(img,i)}<b>${title}</b><p>${text}</p><span class="link">Xem nội dung →</span></a>`).join('')
+$('.lessons').innerHTML = lessonCards()
 $('.stories').innerHTML = articles.map(([tag,title,intro],i) =>
  `<a href="${paths['a'+i]}"><small>${tag}</small><b>${title}</b><p>${intro}</p><span class="link">Đọc bài viết →</span></a>`).join('')
 function productPhoto(id){
