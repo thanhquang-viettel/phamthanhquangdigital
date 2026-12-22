@@ -1,1 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 75"><g transform="skewX(-8)" font-family="Arial,sans-serif" font-weight="900" font-size="51" stroke-width="2"><text x="10" y="59" fill="#ed0018" stroke="#ed0018">P<tspan fill="#123e85" stroke="#123e85">T</tspan>Q</text></g><ellipse cx="57" cy="38" rx="59" ry="22" transform="rotate(-24 57 38)" stroke="#ffca2e" stroke-width="4" fill="none"/><circle cx="92" cy="8" r="4" fill="white" stroke="#ffca2e" stroke-width="3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 54 792 792" width="792" height="792" role="img" aria-labelledby="name">
+  <title id="name">MRQUANG</title>
+  <defs>
+    <linearGradient id="rim" x1="0" y1=".6" x2="1" y2=".4">
+      <stop stop-color="#05e7fa"/><stop offset=".49" stop-color="#9081ff"/><stop offset="1" stop-color="#ff0076"/>
+    </linearGradient>
+    <linearGradient id="ground" x1=".05" y1=".3" x2="1" y2="1">
+      <stop stop-color="#260343"/><stop offset=".53" stop-color="#201366"/><stop offset="1" stop-color="#124798"/>
+    </linearGradient>
+    <radialGradient id="glow" color="#35beff"><stop stop-color="white"/><stop offset=".15" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+    <clipPath id="disc"><circle cx="450" cy="450" r="368"/></clipPath>
+    <linearGradient id="web" x1=".2" y1=".2" x2=".8" y2=".8">
+      <stop stop-color="#e030ff"/><stop offset=".53" stop-color="#5d4ae6"/><stop offset="1" stop-color="#30daff"/>
+    </linearGradient>
+    <radialGradient id="pink" href="#glow" color="#ed33ff"><stop stop-color="white"/><stop offset=".15" stop-color="#ed33ff"/><stop offset="1" stop-color="#ed33ff" stop-opacity="0"/></radialGradient>
+    <g id="star"><circle r="17" fill="url(#pink)"/><circle r="2.7" fill="white"/></g>
+    <g id="light"><circle r="17" fill="url(#glow)"/><circle r="2.7" fill="white"/></g>
+  </defs>
+  <circle cx="450" cy="450" r="396" fill="url(#rim)"/>
+  <circle cx="450" cy="450" r="369" fill="url(#ground)" stroke="#f3f3f3" stroke-width="2.5"/>
+  <g clip-path="url(#disc)">
+    <g fill="none" stroke="url(#web)" opacity=".42" stroke-width="1.3">
+      <path d="M100 295 194 181 282 137 330 117 210 175 194 300 114 270 215 246 283 202 282 137 215 246 210 175 283 202 330 117M92 339 194 300 215 246 277 268 337 376 410 318 277 268 283 202 420 470 232 386 337 376 274 351 233 439 140 492M210 175 102 186 168 129M232 386 140 492 336 444 431 432 477 544 232 386 194 300"/>
+      <path d="M336 444 477 544 560 503 623 505 670 561 744 515 819 534 759 425 623 505 675 420 828 445M431 432 560 503 577 598 477 544 565 585 577 698 671 652 670 561 577 598 649 630 744 515 708 593 819 577M477 544 530 691 589 772 577 698 649 630 670 561 753 623 671 652 725 702 577 698 517 774 647 758 671 652 589 772 708 593 725 702 819 577M517 774 530 691 577 698 647 758 725 702M431 432 337 376 477 544 623 505 577 598 577 698 670 561 819 577"/>
+    </g>
+    <g color="#f10eff"><use href="#star" x="330" y="117"/><use href="#star" x="431" y="432"/></g>
+    <g color="#00bcff"><use href="#light" x="670" y="561"/><use href="#light" x="477" y="544"/><use href="#light" x="647" y="758"/></g>
+    <path stroke="#c643f8" stroke-width="6" stroke-linecap="round" d="M215 246h0M277 268h0M283 202h0M337 376h0M336 444h0M282 137h0"/>
+    <path stroke="#99ccff" stroke-width="5" stroke-linecap="round" d="M623 505h0M744 515h0M577 698h0M589 772h0M565 585h0M530 691h0"/>
+  </g>
+  <g fill="none" stroke-width="31.5" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#d7f517" d="M137 327V403M185 310V420M233 301V429M233 365H325A82 82 0 0 1 441 250A82 82 0 0 1 577 328"/>
+    <path stroke="#f4f4f4" d="M358 411 441 493 555 378 647 379M647 314V442M696 323V433M744 340V416"/>
+  </g>
+  <g fill="none" stroke="#f4f4f4" stroke-width="14.5" stroke-linejoin="round">
+    <path d="M187.5 641V583Q187.5 575.5 195 575.5H238Q245.5 575.5 245.5 583V641M216.5 576V641"/>
+    <path d="M271.5 641V575.5H322Q330 575.5 330 583.5V597Q330 605 322 605H272M290 605 319 634H337"/>
+    <rect x="356" y="575.5" width="58" height="58.5" rx="7"/>
+    <path d="M385 612V648M440 568V626Q440 634 448 634H490Q498 634 498 626V568M524.5 641V583Q524.5 575.5 532 575.5H575Q582.5 575.5 582.5 583V641M525 604.5H582M608.5 641V575.5L666.5 634V568M758 575.5H700Q692.5 575.5 692.5 583V626Q692.5 634 700 634H743Q751 634 751 626V604.5H714"/>
+  </g>
+</svg>

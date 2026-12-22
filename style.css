@@ -17,7 +17,7 @@ header{background:#fffcf5;border-bottom:1px solid #ffcc25}
 .top a,.top button,.saved{gap:.5em}
 .brandbar{height:5.7em;border-bottom:var(--line);gap:1em}
 .brand{margin-right:auto;font-weight:800;text-align:center;line-height:1.15;letter-spacing:-.04em;font-size:1.22em}
-.brand img{width:5.65em;margin-right:.5em}
+.brand img{width:3.85em;height:3.85em;margin-right:.6em}
 .brand b,.brand em{display:block}
 .brand b{font-size:.76em;letter-spacing:.5em;color:var(--r)}
 .brand b:before,.brand b:after{content:'';display:inline-block;vertical-align:middle;width:1.7em;height:1px;background:#ffc21c}
